@@ -1,0 +1,24 @@
+# An invented stand-in for PhotoPrism's internal/ai/classify/rules.yml, in its format: the tests never read the real one.
+snorkel:
+  see: ignore
+
+tabby:
+  label: cat
+  priority: 5
+  threshold: 0.15
+  categories:
+    - animal
+
+tiger cat:
+  see: tabby
+
+caiman:
+  label: crocodile
+  threshold: 0.5
+
+lighthouse:
+  label: tower
+  priority: -1
+
+kimono:
+  label: portrait

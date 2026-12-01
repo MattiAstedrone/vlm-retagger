@@ -1,0 +1,350 @@
+# Label vocabulary: maps the model's free-form labels to one set of PhotoPrism labels (rules.Vocabulary).
+#
+#   Name = synonym, synonym > Parent, Parent    a model label equal to a synonym becomes Name; Name adds its parents
+#   Name > Parent                               a canonical name with parents only
+#   - = name, name                              labels dropped as too vague
+#
+# Matching is case-insensitive, after leading adjectives and simple plurals are removed. Parents chain
+# (Crocodile > Reptile > Animal). A parent only where the child always implies it: a tree, snow, water, a bare wing,
+# a propeller or a field don't. Portrait and Landscape are never written (D26). Broad names PhotoPrism already uses
+# (People, Aircraft, Bird, Animal, Vehicle, Building) stay parents, so retiring the built-in labels doesn't empty them.
+# config/photoprism-rules.yml (PhotoPrism's own vocabulary) covers terms this file doesn't; this file wins.
+
+- = image, photo, picture, object, thing, scene, background, surface, stain, stains, vertical seams, weathered surface, indoor, outdoor, interior, exterior, view, color, detail, closeup, close-up, landscape, scenery
+
+# people
+People = person, human, adult, group, group of people, group of men, group of women, someone, figure, portrait, headshot, close-up portrait, group portrait
+Family = family group, family gathering, family photo, family portrait > People
+Crowd = concert crowd, audience, spectators > People
+Man = adult man, elderly man, old man, gentleman > People
+Woman = adult woman, elderly woman, old woman, lady > People
+Boy = young boy, toddler boy, little boy > People
+Girl = young girl, toddler girl, little girl > People
+Child = children, kid, kids, young child, young children > People
+Toddler > People
+Baby = infant, newborn, infant baby, newborn baby > People
+Teenager = teen > People
+Pilot > People
+Selfie = group selfie > People
+Santa Claus > People
+
+# aircraft and aviation
+Aircraft = aviation
+Airplane = aeroplane, plane, light aircraft, propeller plane, ryanair airplane, klm airplane > Aircraft
+Airliner = passenger jet, passenger plane, jet airliner, commercial aircraft, commercial airplane > Aircraft
+Fighter Jet = jet fighter, fighter, military jet, stealth fighter, stealth fighter jet, fighter aircraft, military aircraft > Aircraft
+Helicopter = chopper > Aircraft
+Drone = quadcopter, uav, multicopter > Aircraft
+Glider = sailplane > Aircraft
+Model Aircraft = model airplane, model plane, rc plane, rc airplane, radio-controlled plane, rc aircraft > Aircraft
+Seaplane = floatplane, float plane > Aircraft
+Paraglider = paragliding, paraglide > Aircraft
+Air Show = airshow, flight show, flying display, aerobatic display > Aircraft
+Hot Air Balloon > Aircraft
+Airplane Wing = aircraft wing, plane wing, wingtip > Aircraft
+Wing
+Cockpit = cockpit interior, aircraft cockpit, aircraft interior
+Airplane Window = aircraft window, aircraft window frame, aircraft window view, window seat > Aircraft
+Propeller = aircraft propeller
+Rotor = rotor blades, rotor blade, tail rotor, main rotor
+Airport = airfield, aerodrome, airstrip
+Runway = taxiway > Airport
+Tarmac = airport tarmac, airfield tarmac, apron > Airport
+Hangar = hangar building > Airport
+Control Tower > Airport
+Aerial View = aerial photo, view from above, bird's eye view, aerial
+Contrail = vapour trail, vapor trail > Sky
+Rocket = model rocket
+
+# birds and animals
+Animal = animals, wildlife
+Bird = birds, bird in flight, flying bird > Animal
+Gull = seagull, sea gull > Bird
+Duck > Bird
+Goose > Bird
+Swan > Bird
+Owl > Bird
+Crow > Bird
+Pigeon > Bird
+Sparrow > Bird
+Magpie > Bird
+Thrush > Bird
+Dog = puppy > Animal
+Cat = kitten > Animal
+Rabbit = domestic rabbit, bunny > Animal
+Horse = pony > Animal
+Cow = cattle > Animal
+Sheep = lamb > Animal
+Reindeer > Animal
+Moose = elk > Animal
+Deer > Animal
+Fox > Animal
+Squirrel > Animal
+Hedgehog > Animal
+Fish > Animal
+Koi > Fish
+Reptile > Animal
+Crocodile = alligator > Reptile
+Lizard > Reptile
+Monitor Lizard > Reptile
+Snake > Reptile
+Insect = bug > Animal
+Fly = housefly > Insect
+Ant > Insect
+Butterfly > Insect
+Spider > Animal
+
+# nature and landscape
+Sky = clear sky, cloudy sky, overcast sky, sunny sky
+Cloud = cloud layer > Sky
+Countryside = rural landscape
+Field = agricultural field, farmland, crop field, plowed field, patchwork fields, grass field, meadow, plowed soil
+Forest = forest patch, woods, woodland, treeline > Nature
+Tree = trees and greenery, evergreen, evergreen branches
+Water = body of water
+Lake > Water
+River = stream > Water
+Sea = ocean > Water
+Beach = sandy beach > Water
+Snow = snow covered ground, snow-covered ground, snow-covered patio
+Fire = smoke plume, bonfire, campfire
+
+# home and everyday
+Living Room = indoor living room, lounge
+Kitchen = kitchen interior
+Table = kitchen table, dining table, coffee table, hexagonal outdoor table
+Couch = sofa, settee
+Chair = armchair, recliner chair, recliner
+High Chair > Chair
+Christmas Tree > Christmas
+Candle = tealight candle, candle flame, candlelight, tealight
+Rug = carpet
+Toy = toys, children's toys, puzzle toy, soccer ball toy, toy stove
+Smartphone = mobile phone, phone, cell phone
+Television = tv
+Restaurant = restaurant interior
+Swimming Pool = pool
+Sauna
+
+# vehicles
+Vehicle = vehicles
+Car > Vehicle
+Bike = bicycle, fat tire bicycle, children's bicycle, child on bicycle > Vehicle
+Balance Bike = child on balance bike > Bike
+Tractor > Vehicle
+Boat > Vehicle
+Bus > Vehicle
+Train > Vehicle
+
+# food and flowers
+Food = meal, dish
+Pie = blueberry pie > Food
+Cake > Food
+Fruit = fruit bowl > Food
+Flower = flowers, flower displays, blossom
+Rose = roses > Flower
+Bouquet = bouquet of flowers > Flower
+
+# buildings
+Building = industrial building, farm building, structure
+House = residential house, home > Building
+Wall = concrete wall, house exterior wall, concrete panel
+Road = paved road, street
+
+# sports
+Snowkiting = snowkiter, snowkite > Kite
+Paper Kite > Kite
+
+# PhotoPrism's renames (D41): its rules.yml was made for an image classifier and renames many everyday words.
+# A word that is a kind of PhotoPrism's label keeps its name and gains the label as its parent (a hare, which it
+# calls a rabbit, gets Animal instead). A word the label only often goes with (a stove and Cooking, a pot and Plant),
+# or takes in another sense (a kite as a bird, a mouse as a computer), keeps its name alone. Synonyms (hippopotamus,
+# Hippo) are left to PhotoPrism's rules.
+# kinds of a broader label
+Aircraft Carrier > Ship
+Ambulance > Vehicle
+Amphibian > Animal
+Arctic Fox > Fox
+Axolotl > Salamander
+Beaver > Animal
+Beer > Drinks
+Beer Bottle > Bottle
+Bell Pepper > Vegetables
+Bison > Animal
+Black Swan > Bird
+Broccoli > Vegetables
+Brown Bear > Bear
+Canoe > Boat
+Catamaran > Boat
+Cauliflower > Vegetables
+Cd Player > Electronics
+China Cabinet > Furniture
+Cicada > Insect
+Clog > Shoe
+Computer Keyboard > Keyboard
+Container Ship > Ship
+Convertible > Car
+Corn > Vegetables
+Cucumber > Vegetables
+Daisy > Flower
+Damselfly > Insect
+Desktop Computer > Computer
+Digital Clock > Clock
+Flamingo > Bird
+Folding Chair > Furniture
+Garbage Truck > Truck
+Gas Pump > Gas Station
+Go-kart > Vehicle
+Goldfish > Fish
+Gorilla > Ape
+Green Snake > Animal
+Grocery Store > Store
+Guinea Pig > Animal
+Hamster > Animal
+Hare > Animal
+Hen > Chicken
+Hornbill > Bird
+Ice Cream > Dessert
+Jack-o'-lantern > Pumpkin
+Jackfruit > Fruit
+Joystick > Electronics
+Labrador Retriever > Dog
+Ladybug > Beetle
+Laptop > Computer
+Lemon > Fruit
+Leopard > Wild Cat
+Lifeboat > Boat
+Loafer > Shoe
+Loudspeaker > Electronics
+Lynx > Wild Cat
+Macaque > Monkey
+Macaw > Bird
+Mashed Potato > Vegetables
+Measuring Cup > Cup
+Menu > Document
+Minibus > Bus
+Minivan > Car
+Mixing Bowl > Bowl
+Moped > Vehicle
+Motor Scooter > Scooter
+Mountain Bike > Bike
+Orange > Fruit
+Ox > Animal
+Oystercatcher > Bird
+Park Bench > Bench
+Parking Meter > Parking
+Pill Bottle > Bottle
+Police Van > Vehicle
+Projector > Electronics
+Purse > Bag
+Quail > Bird
+Radio > Electronics
+Remote Control > Electronics
+Revolver > Weapon
+Rifle > Weapon
+Robin > Bird
+Rocking Chair > Furniture
+Running Shoe > Shoe
+Sandal > Shoe
+Scuba Diver > Diving
+Snow Leopard > Leopard
+Soup Bowl > Bowl
+Space Heater > Electronics
+Speedboat > Boat
+Sports Car > Car
+Squash > Vegetables
+Steam Locomotive > Train
+Stingray > Fish
+Stone Wall > Wall
+Strawberry > Fruit
+Street Sign > Sign
+Suspension Bridge > Bridge
+Tabby Cat > Cat
+Tarantula > Spider
+Tiger > Wild Cat
+Tow Truck > Truck
+Tricycle > Vehicle
+Trolleybus > Bus
+Unicycle > Vehicle
+Wall Clock > Clock
+Wardrobe > Furniture
+Water Bottle > Bottle
+Water Tower > Tower
+Whippet > Dog
+Wine Bottle > Bottle
+Wooden Spoon > Spoon
+Zucchini > Vegetables
+# the word alone
+Bassinet
+Bathtub
+Beaker
+Beer Glass
+Binder
+Birdhouse
+Breakwater
+Car Mirror
+Car Wheel
+Carousel
+Clock
+Coffee Mug
+Confectionery
+Crib
+Cricket
+Desk
+Dishwasher
+Dough
+Envelope
+Flagpole
+Frying Pan
+Gondola
+Grille
+Hay
+Hot Pot
+Kite
+Ladle
+Library
+Microwave
+Mosque
+Mouse
+Mushroom
+Notebook
+Obelisk
+Odometer
+Oscilloscope
+Paddle
+Palace
+Pan
+Passenger Car
+Patio
+Pedestal
+Pirate
+Pitcher
+Planetarium
+Plow
+Pot
+Printer
+Scale
+Shopping Cart
+Sleeping Bag
+Sliding Door
+Snorkel
+Soap Dispenser
+Space Shuttle
+Spatula
+Stove
+Strainer
+Swing
+Switch
+Table Lamp
+Tank
+Traffic Light
+Tray
+Triceratops
+Triumphal Arch
+Vault
+Viaduct
+Waffle Iron
+Washbasin
+Water Jug
+Window Shade
+Yurt

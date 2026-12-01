@@ -1,0 +1,6 @@
+# Local-only data: test photos, model outputs, scratch. Never committed.
+temp.local/
+# Python bytecode.
+__pycache__/
+# PhotoPrism's own label rules: fetched by python -m classifier.fetch_rules, not part of this repo (D38).
+config/photoprism-rules.yml

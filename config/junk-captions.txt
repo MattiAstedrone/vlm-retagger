@@ -1,0 +1,10 @@
+# File captions (source meta or xmp) that count as empty (D18): exact strings, one per line, compared
+# case-insensitively after trimming. The entries are camera and app defaults seen in one library; add your own.
+# Copyright lines and people-name captions have their own rules (D19, D20) and don't belong here.
+sdr
+smart
+fbtmdn
+dig
+bst
+106
+Otettu Lumia Selfie -sovelluksella
